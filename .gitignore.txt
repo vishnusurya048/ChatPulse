@@ -1,0 +1,12 @@
+# Build folder
+target/
+
+# Env file (secret)
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

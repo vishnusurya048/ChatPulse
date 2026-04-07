@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatPulse — Login</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-logo">
+      <span class="logo-icon">◈</span>
+      <h1>ChatPulse</h1>
+      <p class="auth-subtitle">Sign in to continue</p>
+    </div>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <form id="login-form" class="auth-form" autocomplete="off" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="your_username"
+          required
+          autocomplete="username"
+          maxlength="50"
+        />
+        <span class="field-error" id="username-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          required
+          autocomplete="current-password"
+          maxlength="100"
+        />
+        <span class="field-error" id="password-error"></span>
+      </div>
+
+      <button type="submit" class="btn-primary" id="login-btn">
+        <span class="btn-text">Sign In</span>
+        <span class="btn-loader hidden">⟳</span>
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      No account? <a href="/register.html">Create one</a>
+    </p>
+  </div>
+
+  <script>
+    const form    = document.getElementById('login-form');
+    const errBanner = document.getElementById('error-banner');
+    const loginBtn  = document.getElementById('login-btn');
+
+    // Redirect if already logged in
+    if (localStorage.getItem('jwt_token')) {
+      window.location.href = '/chat.html';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      setLoading(true);
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      let valid = true;
+      if (!username) { showFieldError('username', 'Username is required'); valid = false; }
+      if (!password) { showFieldError('password', 'Password is required'); valid = false; }
+      if (!valid) { setLoading(false); return; }
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showBanner(data.message || 'Login failed. Please check your credentials.');
+          return;
+        }
+
+        localStorage.setItem('jwt_token',  data.token);
+        localStorage.setItem('username',   data.username);
+        localStorage.setItem('user_email', data.email);
+
+        window.location.href = '/chat.html';
+
+      } catch (err) {
+        showBanner('Network error. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    function showBanner(msg) {
+      errBanner.textContent = msg;
+      errBanner.classList.remove('hidden');
+    }
+    function clearErrors() {
+      errBanner.classList.add('hidden');
+      document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+      document.querySelectorAll('input').forEach(el => el.classList.remove('input-error'));
+    }
+    function showFieldError(field, msg) {
+      const el = document.getElementById(field);
+      if (el) el.classList.add('input-error');
+      const err = document.getElementById(field + '-error');
+      if (err) err.textContent = msg;
+    }
+    function setLoading(loading) {
+      loginBtn.disabled = loading;
+      loginBtn.querySelector('.btn-text').classList.toggle('hidden', loading);
+      loginBtn.querySelector('.btn-loader').classList.toggle('hidden', !loading);
+    }
+  </script>
+</body>
+</html>

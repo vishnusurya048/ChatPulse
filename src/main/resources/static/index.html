@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatPulse — Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #141720;
+      --border: #2a3050;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --accent: #3b82f6;
+      --green: #22c55e;
+    }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Animated grid background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes gridMove {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Glow blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      z-index: 0;
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 400px; height: 400px; background: #ffffff; top: -100px; left: -100px; animation-delay: 0s; }
+    .blob-2 { width: 300px; height: 300px; background: #44ff88; bottom: -80px; right: -80px; animation-delay: 3s; }
+    .blob-3 { width: 200px; height: 200px; background: #1d4ed8; top: 50%; left: 60%; animation-delay: 1.5s; }
+
+    @keyframes blobFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      padding: 3rem 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(20px);
+      animation: fadeUp 0.6s ease both;
+      margin: 1rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--text);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Status pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid #1f3a2a;
+      border-radius: 100px;
+      background: #0a1f12;
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* Headline */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #fff 0%, #666 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    .feature-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #111;
+      border: 1px solid #333;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #111; transform: translateY(-1px); }
+
+    /* Footer */
+    .card-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background effects -->
+  <div class="bg-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Main card -->
+  <div class="card">
+
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="logo-img" width="48" height="48">
+        <rect x="0" y="0" width="200" height="200" rx="44" ry="44" fill="#111111"/>
+        <path d="M 100 28 C 62 28, 32 56, 32 92 C 32 128, 62 155, 100 155 C 109 155, 117 154, 125 151 C 122 158, 114 168, 102 174 C 116 172, 140 163, 152 148 C 163 138, 168 116, 168 92 C 168 56, 138 28, 100 28 Z" fill="white"/>
+      </svg>
+      <span class="logo-text">ChatPulse</span>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      AI System Online
+    </div>
+
+    <h1><span>Chat smarter.<br/>Connect faster.</span></h1>
+
+    <p class="subtitle">
+      Real-time messaging powered by Gemini AI. Chat with friends or let our AI assistant answer your questions instantly.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-dot">✓</div>
+        <span>Real-time WebSocket messaging</span>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">✓</div>
+        <span>Gemini AI powered chatbot</span>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">✓</div>
+        <span>Image sharing support</span>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">✓</div>
+        <span>Secure JWT authentication</span>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="/login.html" class="btn btn-primary">
+        ➤ &nbsp; Sign In
+      </a>
+      <a href="/register.html" class="btn btn-secondary">
+        ◈ &nbsp; Create Account
+      </a>
+    </div>
+
+    <div class="card-footer">
+      Built with Spring Boot · MySQL · Groq AI
+    </div>
+
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    try {
+      if (localStorage.getItem('jwt_token')) {
+        window.location.href = '/chat.html';
+      }
+    } catch(e) {}
+
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const x = Math.random() * 100;
+      const duration = 10 + Math.random() * 20;
+      const delay = -Math.random() * 20;
+      const size = 1 + Math.random() * 2;
+      p.style.cssText = `
+        left: ${x}%;
+        bottom: -10px;
+        width: ${size}px;
+        height: ${size}px;
+        opacity: ${0.2 + Math.random() * 0.4};
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // Particle float animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes particleFloat {
+        0%   { transform: translateY(0) translateX(0); opacity: 0; }
+        10%  { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { transform: translateY(-100vh) translateX(${Math.random() > 0.5 ? '' : '-'}${Math.random() * 100}px); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>

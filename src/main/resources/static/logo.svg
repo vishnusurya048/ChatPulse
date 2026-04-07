@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+
+  <!-- Rounded square — Black background -->
+  <rect x="0" y="0" width="200" height="200" rx="44" ry="44" fill="#111111"/>
+
+  <!-- 
+    White speech bubble — closely matching reference:
+    - Nearly a full circle
+    - Small curved tail cut at bottom-left
+  -->
+  <path d="
+    M 100 28
+    C 62 28, 32 56, 32 92
+    C 32 128, 62 155, 100 155
+    C 109 155, 117 154, 125 151
+    C 122 158, 114 168, 102 174
+    C 116 172, 140 163, 152 148
+    C 163 138, 168 116, 168 92
+    C 168 56, 138 28, 100 28
+    Z
+  " fill="white"/>
+
+</svg>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>ChatPulse</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="chat-page">
+
+  <div class="chat-app">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="brand-logo" width="34" height="34">
+            <rect x="0" y="0" width="200" height="200" rx="44" ry="44" fill="#111111"/>
+            <path d="M 100 28 C 62 28, 32 56, 32 92 C 32 128, 62 155, 100 155 C 109 155, 117 154, 125 151 C 122 158, 114 168, 102 174 C 116 172, 140 163, 152 148 C 163 138, 168 116, 168 92 C 168 56, 138 28, 100 28 Z" fill="white"/>
+          </svg>
+          <span>ChatPulse</span>
+        </div>
+        <div class="current-user-info">
+          <span class="online-dot"></span>
+          <span id="current-username"></span>
+        </div>
+        <button id="logout-btn" class="icon-btn" title="Logout">⏻</button>
+      </div>
+      <div class="search-wrapper">
+        <input type="text" id="user-search" placeholder="Search users…" autocomplete="off"/>
+      </div>
+      <ul id="user-list" class="user-list">
+        <li class="user-list-placeholder">Loading users…</li>
+      </ul>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="chat-main">
+
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon">◈</span>
+        <p>Select a user to start chatting</p>
+        <small>Messages are end-to-end encrypted locally</small>
+      </div>
+
+      <div id="chat-panel" class="chat-panel hidden">
+
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <button id="back-btn" class="back-btn" title="Back">&#8592;</button>
+            <div class="chat-avatar" id="chat-avatar">?</div>
+            <div>
+              <div class="chat-header-name" id="chat-partner-name">—</div>
+              <div class="chat-header-status" id="chat-partner-status">Offline</div>
+            </div>
+          </div>
+          <div class="chat-header-actions"></div>
+        </div>
+
+        <div id="messages-container" class="messages-container">
+          <div id="messages-list" class="messages-list"></div>
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- File Preview Bar -->
+        <div id="file-preview-bar" class="file-preview-bar hidden">
+          <div id="file-preview-content" class="file-preview-content"></div>
+          <button id="cancel-file-btn" class="cancel-file-btn">✕</button>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="message-input-bar">
+          <!-- Attachment button -->
+          <div class="attach-wrapper">
+            <button class="attach-btn" id="attach-btn" title="Attach file">📎</button>
+            <div class="attach-menu hidden" id="attach-menu">
+              <label class="attach-item" for="input-image">🖼️ Image</label>
+              <label class="attach-item" for="input-pdf">📄 PDF</label>
+              <label class="attach-item" for="input-word">📝 Word</label>
+              <label class="attach-item" for="input-excel">📊 Excel</label>
+              <label class="attach-item" for="input-ppt">📑 PowerPoint</label>
+              <label class="attach-item" for="input-txt">🗒️ Text File</label>
+            </div>
+          </div>
+
+          <!-- Hidden file inputs -->
+          <input type="file" id="input-image"  accept="image/*"                                                       style="display:none"/>
+          <input type="file" id="input-pdf"    accept=".pdf"                                                          style="display:none"/>
+          <input type="file" id="input-word"   accept=".doc,.docx"                                                    style="display:none"/>
+          <input type="file" id="input-excel"  accept=".xls,.xlsx"                                                    style="display:none"/>
+          <input type="file" id="input-ppt"    accept=".ppt,.pptx"                                                    style="display:none"/>
+          <input type="file" id="input-txt"    accept=".txt"                                                          style="display:none"/>
+
+          <textarea id="message-input" placeholder="Type a message…" rows="1" maxlength="2000"></textarea>
+          <button id="send-btn" class="send-btn" title="Send">➤</button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Chat — Register</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-logo">
+      <span class="logo-icon">◈</span>
+      <h1>AI Chat</h1>
+      <p class="auth-subtitle">Create your account</p>
+    </div>
+
+    <div id="error-banner"   class="error-banner  hidden"></div>
+    <div id="success-banner" class="success-banner hidden"></div>
+
+    <form id="register-form" class="auth-form" autocomplete="off" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="3–50 characters, letters/numbers/_"
+          required
+          minlength="3" maxlength="50"
+          pattern="^[a-zA-Z0-9_]+$"
+        />
+        <span class="field-error" id="username-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          required
+          maxlength="100"
+        />
+        <span class="field-error" id="email-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Minimum 8 characters"
+          required
+          minlength="8" maxlength="100"
+        />
+        <span class="field-error" id="password-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input
+          type="password"
+          id="confirm-password"
+          placeholder="Repeat your password"
+          required
+        />
+        <span class="field-error" id="confirm-password-error"></span>
+      </div>
+
+      <button type="submit" class="btn-primary" id="register-btn">
+        <span class="btn-text">Create Account</span>
+        <span class="btn-loader hidden">⟳</span>
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="/login.html">Sign in</a>
+    </p>
+  </div>
+
+  <script>
+    const form        = document.getElementById('register-form');
+    const errBanner   = document.getElementById('error-banner');
+    const okBanner    = document.getElementById('success-banner');
+    const registerBtn = document.getElementById('register-btn');
+
+    if (localStorage.getItem('jwt_token')) {
+      window.location.href = '/chat.html';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      setLoading(true);
+
+      const username = document.getElementById('username').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm  = document.getElementById('confirm-password').value;
+
+      let valid = true;
+      const usernameRe = /^[a-zA-Z0-9_]{3,50}$/;
+      if (!usernameRe.test(username)) {
+        showFieldError('username', 'Username must be 3–50 characters (letters, numbers, _)');
+        valid = false;
+      }
+      if ('AI_BOT' === username.toUpperCase()) {
+        showFieldError('username', 'This username is reserved');
+        valid = false;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('email', 'Enter a valid email address');
+        valid = false;
+      }
+      if (password.length < 8) {
+        showFieldError('password', 'Password must be at least 8 characters');
+        valid = false;
+      }
+      if (password !== confirm) {
+        showFieldError('confirm-password', 'Passwords do not match');
+        valid = false;
+      }
+      if (!valid) { setLoading(false); return; }
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          if (data.fieldErrors) {
+            Object.entries(data.fieldErrors).forEach(([k, v]) => showFieldError(k, v));
+          } else {
+            showBanner(data.message || 'Registration failed.');
+          }
+          return;
+        }
+
+        localStorage.setItem('jwt_token',  data.token);
+        localStorage.setItem('username',   data.username);
+        localStorage.setItem('user_email', data.email);
+
+        okBanner.textContent = 'Account created! Redirecting…';
+        okBanner.classList.remove('hidden');
+        setTimeout(() => window.location.href = '/chat.html', 1200);
+
+      } catch (err) {
+        showBanner('Network error. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    function showBanner(msg) {
+      errBanner.textContent = msg;
+      errBanner.classList.remove('hidden');
+    }
+    function clearErrors() {
+      errBanner.classList.add('hidden');
+      okBanner.classList.add('hidden');
+      document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+      document.querySelectorAll('input').forEach(el => el.classList.remove('input-error'));
+    }
+    function showFieldError(field, msg) {
+      const input = document.getElementById(field);
+      if (input) input.classList.add('input-error');
+      const errEl = document.getElementById(field + '-error');
+      if (errEl) errEl.textContent = msg;
+    }
+    function setLoading(loading) {
+      registerBtn.disabled = loading;
+      registerBtn.querySelector('.btn-text').classList.toggle('hidden', loading);
+      registerBtn.querySelector('.btn-loader').classList.toggle('hidden', !loading);
+    }
+  </script>
+</body>
+</html>
